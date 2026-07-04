@@ -6,179 +6,218 @@
 <title>Fakhri Sabran Yunansah — Portofolio</title>
 <style>
   :root{
-    --ink:#1c1c1a;
-    --paper:#fafaf7;
-    --paper-dim:#f1f0eb;
-    --line:#dedcd3;
-    --accent:#2e4034;
-    --accent-soft:#5c7264;
-    --muted:#7a786f;
-    --rust:#b5572f;
-    --gold:#c79a3e;
+    --ink:#0f1923;
+    --paper:#f5f8ff;
+    --paper-dim:#eaf0fb;
+    --line:#d4dff5;
+    --accent:#1a4fa0;
+    --accent-soft:#3a72cc;
+    --accent-light:#dce9ff;
+    --muted:#6a7da8;
+    --blue-dark:#0d3272;
+    --gold:#e8a830;
+    --white:#ffffff;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   html{scroll-behavior:smooth;}
   body{
     background:var(--paper);
     color:var(--ink);
-    font-family:'Avenir Next', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:'Avenir Next','Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif;
     line-height:1.6;
     -webkit-font-smoothing:antialiased;
   }
-  h1,h2,h3{
-    font-family:'Iowan Old Style','Palatino Linotype', Palatino, Georgia, serif;
-    font-weight:600;
-    letter-spacing:-0.01em;
-  }
+  h1,h2,h3{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-weight:600;letter-spacing:-0.01em;}
   a{color:inherit;text-decoration:none;}
-  .wrap{max-width:920px;margin:0 auto;padding:0 28px;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 28px;}
 
   /* NAV */
   header{
     position:sticky;top:0;z-index:50;
-    background:rgba(250,250,247,0.92);
-    backdrop-filter:blur(6px);
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(8px);
     border-bottom:1px solid var(--line);
+    box-shadow:0 1px 12px rgba(26,79,160,0.07);
   }
-  nav{
-    display:flex;justify-content:space-between;align-items:center;
-    padding:18px 28px;max-width:920px;margin:0 auto;
-  }
-  .logo{font-family:'Iowan Old Style',Georgia,serif;font-size:18px;font-weight:600;letter-spacing:0.02em;color:var(--accent);}
-  .navlinks{display:flex;gap:28px;font-size:14px;color:var(--muted);}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;max-width:960px;margin:0 auto;}
+  .logo{font-family:'Iowan Old Style',Georgia,serif;font-size:18px;font-weight:700;color:var(--accent);}
+  .navlinks{display:flex;gap:24px;font-size:14px;color:var(--muted);}
   .navlinks a:hover{color:var(--accent);}
 
   /* HERO */
   .hero{
-    padding:88px 0 0;
+    padding:80px 0 72px;
     border-bottom:1px solid var(--line);
-    display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center;
+    display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center;
   }
-  .hero-text{padding-bottom:72px;}
-  .eyebrow{
-    font-size:12.5px;letter-spacing:0.14em;text-transform:uppercase;
-    color:var(--rust);margin-bottom:18px;font-weight:700;
-  }
-  .hero h1{
-    font-size:46px;line-height:1.15;margin-bottom:18px;
-  }
-  .hero h1 .accent-word{color:var(--accent);font-style:italic;}
-  .hero p{
-    font-size:17px;color:var(--muted);max-width:540px;margin-bottom:30px;
-  }
-  .hero-meta{
-    display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--accent-soft);
-  }
+  .hero-left{display:flex;flex-direction:column;gap:0;}
+  .eyebrow{font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:16px;font-weight:700;}
+  .hero h1{font-size:44px;line-height:1.12;margin-bottom:16px;color:var(--blue-dark);}
+  .hero h1 em{color:var(--accent-soft);font-style:italic;}
+  .hero-desc{font-size:16.5px;color:var(--muted);max-width:520px;margin-bottom:28px;line-height:1.7;}
+  .hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:0;}
   .hero-meta span{
-    background:var(--paper-dim);border:1px solid var(--line);
-    padding:6px 12px;border-radius:20px;
+    background:var(--accent-light);border:1px solid rgba(26,79,160,0.15);
+    padding:6px 13px;border-radius:20px;font-size:13px;color:var(--accent);
   }
 
-  /* SIGNATURE PANEL */
-  .signature{
-    align-self:stretch;height:100%;
-    background:linear-gradient(160deg, var(--accent) 0%, #1e2c24 100%);
-    color:var(--paper);
-    display:flex;flex-direction:column;justify-content:space-between;
-    padding:40px 30px;position:relative;overflow:hidden;
+  /* FOTO PROFIL */
+  .profile-photo-wrap{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:12px;}
+  .profile-photo{
+    width:180px;height:220px;
+    border-radius:12px;
+    background:var(--paper-dim);
+    border:2px dashed var(--line);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px;color:var(--muted);font-size:13px;text-align:center;
+    overflow:hidden;position:relative;
   }
-  .signature::before{
-    content:"";position:absolute;top:-60px;right:-60px;width:200px;height:200px;
-    border-radius:50%;background:radial-gradient(circle, var(--gold) 0%, transparent 70%);
-    opacity:0.35;
-  }
-  .signature .initials{
-    font-family:'Iowan Old Style',Georgia,serif;font-size:64px;font-weight:600;
-    letter-spacing:-0.02em;line-height:1;
-  }
-  .signature .role{
-    font-size:13px;letter-spacing:0.06em;text-transform:uppercase;
-    color:var(--gold);margin-top:10px;font-weight:600;
-  }
-  .signature .stats{
-    display:flex;flex-direction:column;gap:14px;margin-top:32px;
-  }
-  .signature .stat{border-top:1px solid rgba(250,250,247,0.18);padding-top:12px;}
-  .signature .stat .num{font-size:22px;font-weight:700;font-family:'Iowan Old Style',Georgia,serif;}
-  .signature .stat .label{font-size:12px;color:rgba(250,250,247,0.65);margin-top:2px;}
+  .profile-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+  .profile-photo .ph-icon{font-size:36px;opacity:0.5;}
+  .profile-photo .ph-text{font-size:12px;color:var(--muted);padding:0 12px;}
+  .photo-hint{font-size:11.5px;color:var(--muted);text-align:center;max-width:160px;}
 
-  @media(max-width:780px){
-    .hero{grid-template-columns:1fr;}
-    .signature{order:-1;border-radius:8px;margin-top:40px;}
+  @media(max-width:700px){
+    .hero{grid-template-columns:1fr;gap:32px;}
+    .profile-photo-wrap{flex-direction:row;align-items:flex-start;}
+    .profile-photo{width:110px;height:130px;}
   }
+
+  /* SIGNATURE PANEL dihapus, diganti stats strip */
+  .stats-strip{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:10px;
+    overflow:hidden;margin-top:40px;
+  }
+  .strip-stat{
+    background:var(--white);padding:20px 24px;
+  }
+  .strip-stat .num{font-size:24px;font-weight:700;color:var(--accent);font-family:'Iowan Old Style',Georgia,serif;}
+  .strip-stat .label{font-size:12px;color:var(--muted);margin-top:3px;}
+  @media(max-width:600px){.stats-strip{grid-template-columns:1fr 1fr;}}
 
   /* SECTION GENERIC */
-  section.block{
-    padding:64px 0;border-bottom:1px solid var(--line);
-  }
-  .section-head{
-    display:flex;justify-content:space-between;align-items:baseline;
-    margin-bottom:36px;gap:24px;
-  }
-  .section-head h2{font-size:26px;position:relative;padding-left:18px;}
-  .section-head h2::before{
-    content:"";position:absolute;left:0;top:6px;bottom:6px;width:4px;
-    background:var(--rust);border-radius:2px;
-  }
-  .section-head .count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;}
+  section.block{padding:60px 0;border-bottom:1px solid var(--line);}
+  .section-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:36px;gap:24px;}
+  .section-head h2{font-size:26px;position:relative;padding-left:18px;color:var(--blue-dark);}
+  .section-head h2::before{content:"";position:absolute;left:0;top:5px;bottom:5px;width:4px;background:var(--accent-soft);border-radius:2px;}
+  .section-head .count{font-size:13px;color:var(--muted);}
 
-  /* TIMELINE-STYLE ENTRIES (organisasi & magang share this) */
-  .entry{
-    display:grid;grid-template-columns:160px 1fr;gap:24px;
-    padding:26px 0;border-top:1px solid var(--line);
+  /* ENTRY (magang, studi) */
+  .entry{padding:28px 0;border-top:1px solid var(--line);}
+  .entry:first-of-type{border-top:none;padding-top:0;}
+  .entry-header{display:flex;gap:28px;align-items:flex-start;}
+  .entry-photo{
+    width:100px;height:70px;flex-shrink:0;
+    background:var(--paper-dim);border:2px dashed var(--line);
+    border-radius:8px;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;color:var(--muted);font-size:11px;text-align:center;
+    overflow:hidden;position:relative;
   }
-  .entry:first-of-type{border-top:none;}
-  .entry .period{
-    font-size:13px;color:var(--muted);padding-top:3px;
+  .entry-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+  .entry-photo .ph-icon{font-size:20px;opacity:0.5;}
+  .entry-meta{flex:1;}
+  .entry .period{font-size:12.5px;color:var(--muted);margin-bottom:4px;}
+  .entry .role{font-size:17px;font-weight:600;margin-bottom:3px;color:var(--blue-dark);}
+  .entry .org{font-size:14px;color:var(--accent-soft);margin-bottom:10px;}
+  .entry ul{padding-left:18px;font-size:14.5px;}
+  .entry ul li{margin-bottom:5px;color:#3a4a6a;}
+  .badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+  .badge{
+    font-size:12px;padding:4px 10px;border-radius:4px;
+    background:var(--accent-light);color:var(--accent);border:1px solid rgba(26,79,160,0.18);
   }
-  .entry .role{font-size:17px;font-weight:600;margin-bottom:4px;}
-  .entry .org{font-size:14.5px;color:var(--accent-soft);margin-bottom:10px;}
-  .entry ul{padding-left:18px;color:var(--ink);font-size:14.5px;}
-  .entry ul li{margin-bottom:5px;color:#3a3a36;}
-  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
-  .tag{
-    font-size:12px;padding:4px 10px;border:1px solid var(--line);
-    border-radius:3px;color:var(--accent-soft);background:var(--paper-dim);
+  .badge.gold{background:#fff8e6;color:#8a6200;border-color:#e8c86a;}
+  .entry-images{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:18px;
   }
+  .entry-img-slot{
+    height:110px;background:var(--paper-dim);border:2px dashed var(--line);
+    border-radius:8px;display:flex;align-items:center;justify-content:center;
+    font-size:12px;color:var(--muted);overflow:hidden;position:relative;
+  }
+  .entry-img-slot img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
 
   /* PROJECTS GRID */
-  .projects{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);}
+  .projects{display:flex;flex-direction:column;gap:24px;}
   .project{
-    background:var(--paper);padding:28px;
+    background:var(--white);border:1px solid var(--line);border-radius:12px;
+    padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;
+    box-shadow:0 2px 12px rgba(26,79,160,0.05);
   }
-  .project h3{font-size:17px;margin-bottom:8px;}
-  .project p{font-size:14px;color:var(--muted);margin-bottom:14px;}
-  .project .tags{margin-top:0;}
-  .project .link{
-    display:inline-block;margin-top:14px;font-size:13px;color:var(--accent);
-    border-bottom:1px solid var(--accent-soft);
+  .project-right{display:flex;flex-direction:column;gap:10px;}
+  .project h3{font-size:18px;color:var(--blue-dark);margin-bottom:8px;}
+  .project-desc{font-size:14px;color:var(--muted);line-height:1.65;}
+  .project-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .project .badge{font-size:12px;}
+  .project-highlight{
+    font-size:13px;color:var(--accent);border-left:3px solid var(--accent-soft);
+    padding-left:10px;margin-top:8px;font-style:italic;
   }
+  .proj-main-img{
+    width:100%;aspect-ratio:16/9;background:var(--paper-dim);border:2px dashed var(--line);
+    border-radius:8px;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:6px;color:var(--muted);font-size:12px;
+    overflow:hidden;position:relative;
+  }
+  .proj-main-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+  .proj-main-img .ph-icon{font-size:28px;opacity:0.45;}
+  .proj-sub-images{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
+  .proj-sub-img{
+    aspect-ratio:4/3;background:var(--paper-dim);border:2px dashed var(--line);
+    border-radius:6px;display:flex;align-items:center;justify-content:center;
+    font-size:11px;color:var(--muted);overflow:hidden;position:relative;
+  }
+  .proj-sub-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
   @media(max-width:680px){
-    .projects{grid-template-columns:1fr;}
-    .entry{grid-template-columns:1fr;gap:6px;}
+    .project{grid-template-columns:1fr;}
+    .project-right{order:-1;}
   }
 
   /* SKILLS */
-  .skills-row{display:flex;flex-wrap:wrap;gap:10px;}
-  .skill-pill{
-    font-size:13.5px;padding:7px 14px;border:1px solid var(--line);
-    border-radius:20px;color:var(--ink);
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
+  .skill-card{
+    background:var(--white);border:1px solid var(--line);border-radius:8px;
+    padding:14px 16px;display:flex;align-items:center;gap:10px;
+    font-size:14px;color:var(--ink);
+    box-shadow:0 1px 6px rgba(26,79,160,0.04);
   }
+  .skill-dot{width:8px;height:8px;border-radius:50%;background:var(--accent-soft);flex-shrink:0;}
 
-  /* CONTACT */
-  footer{padding:64px 0 80px;}
-  footer h2{font-size:28px;margin-bottom:14px;}
-  footer p{color:var(--muted);max-width:460px;margin-bottom:28px;}
-  .contact-links{display:flex;gap:20px;flex-wrap:wrap;}
-  .contact-links a{
-    font-size:14px;padding:11px 20px;border:1px solid var(--ink);border-radius:3px;
-    transition:background 0.15s, color 0.15s;
+  /* CERTIF */
+  .certif-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;}
+  .certif{
+    background:linear-gradient(135deg,var(--accent) 0%,var(--blue-dark) 100%);
+    color:var(--white);border-radius:8px;padding:14px 20px;
+    font-size:13.5px;display:flex;align-items:center;gap:10px;
   }
-  .contact-links a:hover{background:var(--ink);color:var(--paper);}
+  .certif .icon{font-size:20px;}
+
+  /* FOOTER */
+  footer{padding:64px 0 80px;}
+  footer h2{font-size:28px;color:var(--blue-dark);margin-bottom:14px;}
+  footer p{color:var(--muted);max-width:460px;margin-bottom:28px;}
+  .contact-links{display:flex;gap:14px;flex-wrap:wrap;}
+  .contact-links a{
+    font-size:14px;padding:11px 22px;border-radius:6px;
+    border:1.5px solid var(--accent);color:var(--accent);
+    transition:background 0.15s,color 0.15s;
+  }
+  .contact-links a:hover{background:var(--accent);color:var(--white);}
+  .contact-links a.primary{background:var(--accent);color:var(--white);}
+  .contact-links a.primary:hover{background:var(--blue-dark);}
   .foot-note{margin-top:48px;font-size:12.5px;color:var(--muted);}
 
-  ::selection{background:var(--accent);color:var(--paper);}
-  a:focus-visible, button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  ::selection{background:var(--accent);color:var(--white);}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+  /* image upload hint box */
+  .img-hint{
+    background:var(--accent-light);border:1px solid rgba(26,79,160,0.2);
+    border-radius:8px;padding:12px 16px;font-size:13px;color:var(--accent);
+    margin-top:24px;display:flex;align-items:center;gap:10px;
+  }
+  .img-hint strong{font-weight:600;}
 </style>
 </head>
 <body>
@@ -199,162 +238,320 @@
 
 <main class="wrap">
 
+  <!-- HERO -->
   <section class="hero">
-    <div class="hero-text">
-      <div class="eyebrow">Portofolio</div>
-      <h1>Fakhri Sabran Yunansah</h1>
-      <p>Lulusan Sistem Informasi Universitas Pembangunan Nasional "Veteran" Jawa Timur dengan minat pada Data Analytics, Business Intelligence, dan Machine Learning. Berpengalaman dalam analisis data, visualisasi data, manajemen database, dan pengembangan model machine learning melalui proyek akademik maupun magang.</p>
+    <div class="hero-left">
+      <div class="eyebrow">Portofolio · Information Systems Graduate</div>
+      <h1>Fakhri Sabran<br>Yunansah</h1>
+      <p class="hero-desc">Lulusan Sistem Informasi UPN "Veteran" Jawa Timur dengan minat pada <em style="color:var(--accent);font-style:normal;font-weight:600;">Data Analytics, Business Intelligence, dan Machine Learning</em>. Berpengalaman mengubah data menjadi wawasan melalui proyek akademik dan magang industri.</p>
       <div class="hero-meta">
         <span>📍 Jakarta, Indonesia</span>
-        <span>🎓 UPN "Veteran" Jawa Timur — Sistem Informasi (IPK 3.88/4.00)</span>
+        <span>🎓 IPK 3.88 / 4.00</span>
         <span>✉️ fakhri.yunansah@gmail.com</span>
         <span>📱 +62 895-3667-37425</span>
       </div>
     </div>
-    <div class="signature">
-      <div>
-        <div class="initials">FY</div>
-        <div class="role">Information Systems Graduate</div>
-      </div>
-      <div class="stats">
-        <div class="stat">
-          <div class="num">3.88 / 4.00</div>
-          <div class="label">IPK Akademik</div>
-        </div>
-        <div class="stat">
-          <div class="num">Top 50</div>
-          <div class="label">Tim Capstone Bangkit Academy</div>
-        </div>
-        <div class="stat">
-          <div class="num">2 Program</div>
-          <div class="label">Magang &amp; Studi Independen</div>
-        </div>
+    <div class="profile-photo-wrap">
+      <!-- GANTI: isi src dengan path foto kamu, atau hapus div ph-icon & ph-text dan tambah tag <img> -->
+      <div class="profile-photo">
+        <div class="ph-icon">🧑‍💻</div>
+        <div class="ph-text">Tambahkan foto<br>di sini</div>
+        <img src="foto-kamu.jpg" alt="Fakhri Sabran Yunansah">
       </div>
     </div>
   </section>
 
-  <section class="block" id="pendidikan">
-    <div class="section-head">
-      <h2>Pendidikan</h2>
-    </div>
-    <div class="entry">
-      <div class="period">Agu 2022 — Jul 2026</div>
-      <div>
-        <div class="role">Sarjana Sistem Informasi — IPK 3.88 / 4.00</div>
-        <div class="org">Universitas Pembangunan Nasional "Veteran" Jawa Timur</div>
-        <ul>
-          <li>Mata kuliah relevan: Data Mining, Data Analysis, Integrated Programming, Machine Learning and Deep Learning, Enterprise Systems, Decision Support Systems.</li>
-        </ul>
+  <!-- STATS STRIP -->
+  <div class="wrap">
+    <div class="stats-strip">
+      <div class="strip-stat">
+        <div class="num">3.88 / 4.00</div>
+        <div class="label">IPK Akademik</div>
+      </div>
+      <div class="strip-stat">
+        <div class="num">Top 50</div>
+        <div class="label">Capstone Bangkit Academy</div>
+      </div>
+      <div class="strip-stat">
+        <div class="num">3 Projek</div>
+        <div class="label">Machine Learning & Data</div>
       </div>
     </div>
-  </section>
+  </div>
 
+  <!-- PROJEK -->
   <section class="block" id="projek">
     <div class="section-head">
       <h2>Projek</h2>
       <div class="count">3 projek</div>
     </div>
     <div class="projects">
+
+      <!-- Projek 1 -->
       <div class="project">
-        <h3>BolaTix — Capstone Project Bangkit Academy</h3>
-        <p>Aplikasi penjualan tiket pertandingan Liga 1 dengan model content-based filtering menggunakan TensorFlow. Bertugas menyiapkan dataset, pre-processing, exploratory data analysis, serta berkoordinasi dengan tim cloud computing dan mobile development.</p>
-        <div class="tags">
-          <span class="tag">TensorFlow</span><span class="tag">Python</span><span class="tag">Machine Learning</span>
+        <div class="project-left">
+          <h3>BolaTix</h3>
+          <p class="project-desc">Aplikasi penjualan tiket pertandingan Liga 1 dengan model <strong>content-based filtering</strong> menggunakan TensorFlow. Bertugas menyiapkan dataset, pre-processing, exploratory data analysis, serta berkoordinasi dengan tim cloud computing dan mobile development.</p>
+          <div class="project-tags">
+            <span class="badge">TensorFlow</span>
+            <span class="badge">Python</span>
+            <span class="badge">Machine Learning</span>
+            <span class="badge">EDA</span>
+          </div>
+          <div class="project-highlight">🏆 Terpilih sebagai Best 50 Capstone Teams · Best Presenting Group</div>
         </div>
-        <a class="link" href="#">Terpilih sebagai Best 50 Capstone Teams</a>
+        <div class="project-right">
+          <!-- GANTI: isi src dengan screenshot / foto projek -->
+          <div class="proj-main-img">
+            <div class="ph-icon">🖼️</div>
+            <div>Foto utama projek</div>
+            <img src="bolatix foto 1.jpeg" alt="BolaTix Screenshot">
+          </div>
+          <div class="proj-sub-images">
+            <div class="proj-sub-img">
+              <img src="bolatix foto 2.jpeg" alt="">
+              <span style="font-size:11px;color:var(--muted)">Foto 2</span>
+            </div>
+            <div class="proj-sub-img">
+              <img src="bolatix foto 3.png" alt="">
+              <span style="font-size:11px;color:var(--muted)">Foto 3</span>
+            </div>
+          </div>
+        </div>
       </div>
+
+      <!-- Projek 2 -->
       <div class="project">
-        <h3>Data Migration &amp; Integration — Salesforce CRM</h3>
-        <p>Membantu proses migrasi dan integrasi data pelanggan ke Salesforce CRM, termasuk validasi dan cleansing data agar kualitas data tetap tinggi sebelum migrasi.</p>
-        <div class="tags">
-          <span class="tag">Salesforce</span><span class="tag">Data Validation</span><span class="tag">Excel</span>
+        <div class="project-left">
+          <h3>Data Migration &amp; Integration — Salesforce CRM</h3>
+          <p class="project-desc">Membantu proses migrasi dan integrasi data pelanggan ke Salesforce CRM, termasuk validasi dan cleansing data agar kualitas data tetap tinggi sebelum migrasi. Menghasilkan laporan kemajuan migrasi menggunakan Excel dan Google Sheets.</p>
+          <div class="project-tags">
+            <span class="badge">Salesforce</span>
+            <span class="badge">Data Validation</span>
+            <span class="badge">Data Cleansing</span>
+            <span class="badge">Excel</span>
+          </div>
+        </div>
+        <div class="project-right">
+          <div class="proj-main-img">
+            <div class="ph-icon">🖼️</div>
+            <div>Foto utama projek</div>
+            <img src="kegiatan magang 1.png" alt="Kegiatan Magang 1">
+          </div>
+          <div class="proj-sub-images">
+            <div class="proj-sub-img">
+              <img src="kegiatan magang 2.png" alt="Kegiatan Magang 2">
+              <span style="font-size:11px;color:var(--muted)">Foto 2</span>
+            </div>
+            <div class="proj-sub-img">
+              <img src="kegiatan magang 3.png" alt="Kegiatan Magang 3">
+              <span style="font-size:11px;color:var(--muted)">Foto 3</span>
+            </div>
+          </div>
         </div>
       </div>
+
+      <!-- Projek 3 -->
       <div class="project">
-        <h3>Klasifikasi Emosi Multilabel dengan IndoBERT</h3>
-        <p>Tugas akhir/skripsi: mengembangkan model klasifikasi emosi multilabel untuk menganalisis emosi pada teks media sosial berbahasa Indonesia menggunakan IndoBERT, lengkap dengan preprocessing, tokenisasi, dan evaluasi performa model.</p>
-        <div class="tags">
-          <span class="tag">IndoBERT</span><span class="tag">NLP</span><span class="tag">Python</span>
+        <div class="project-left">
+          <h3>Klasifikasi Emosi Multilabel dengan IndoBERT</h3>
+          <p class="project-desc">Tugas akhir — mengembangkan model klasifikasi emosi multilabel menggunakan <strong>IndoBERT</strong> untuk menganalisis emosi pada teks media sosial berbahasa Indonesia. Meliputi preprocessing, tokenisasi, training model, dan evaluasi menggunakan berbagai metrik.</p>
+          <div class="project-tags">
+            <span class="badge">IndoBERT</span>
+            <span class="badge">NLP</span>
+            <span class="badge">Python</span>
+            <span class="badge">Deep Learning</span>
+          </div>
+          <div class="project-highlight">📊 Evaluasi: Micro-Averaged F1-Score, Precision, Recall, Hamming Loss</div>
         </div>
-        <a class="link" href="#">F1-Score, Precision, Recall, Hamming Loss</a>
-      </div>
+        <div class="project-right">
+          <div class="proj-main-img">
+            <div class="ph-icon">🖼️</div>
+            <div>Foto utama projek</div>
+            <img src="projek-skripsi-1.png" alt="Projek Skripsi 1">
+          </div>
+          <div class="proj-sub-images">
+            <div class="proj-sub-img">
+              <img src="projek-skripsi-2.png" alt="Projek Skripsi 2">
+              <span style="font-size:11px;color:var(--muted)">Foto 2</span>
+            </div>
+            <div class="proj-sub-img">
+              <img src="projek-skripsi-3.png" alt="Projek Skripsi 3">
+              <span style="font-size:11px;color:var(--muted)">Foto 3</span>
+            </div>
+          </div>
+        </div>  
+      </div>  
+
     </div>
   </section>
 
+  <!-- MAGANG -->
   <section class="block" id="magang">
     <div class="section-head">
       <h2>Pengalaman Magang</h2>
       <div class="count">1 perusahaan</div>
     </div>
-
     <div class="entry">
-      <div class="period">Feb — Jul 2025</div>
-      <div>
-        <div class="role">Customer Database Management Intern</div>
-        <div class="org">PT. Telekomunikasi Indonesia Internasional (Telin)</div>
-        <ul>
-          <li>Mengelola dan memelihara data pelanggan untuk memastikan akurasi, kelengkapan, dan konsistensi data.</li>
-          <li>Melakukan validasi dan cleansing data untuk mendukung inisiatif peningkatan kualitas data pelanggan.</li>
-          <li>Menyiapkan laporan operasional dan memantau aktivitas manajemen database menggunakan Salesforce, Excel, dan Google Sheets.</li>
-          <li>Berkolaborasi dengan tim account management dan project untuk mendukung operasional database pelanggan.</li>
-        </ul>
+      <div class="entry-header">
+        <!-- GANTI: logo perusahaan -->
+        <div class="entry-photo">
+          <div class="ph-icon">🏢</div>
+          <img src="logo telin.png" alt="Telin Logo">
+        </div>
+        <div class="entry-meta">
+          <div class="period">Feb — Jul 2025</div>
+          <div class="role">Customer Database Management Intern</div>
+          <div class="org">PT. Telekomunikasi Indonesia Internasional (Telin)</div>
+        </div>
+      </div>
+      <ul style="padding-left:18px;font-size:14.5px;margin-top:16px;">
+        <li>Mengelola dan memelihara data pelanggan untuk memastikan akurasi, kelengkapan, dan konsistensi data.</li>
+        <li>Melakukan validasi dan cleansing data untuk mendukung inisiatif peningkatan kualitas data pelanggan.</li>
+        <li>Menyiapkan laporan operasional dan memantau aktivitas manajemen database menggunakan Salesforce, Excel, dan Google Sheets.</li>
+        <li>Berkolaborasi dengan tim account management dan project untuk mendukung operasional database pelanggan dan kebutuhan bisnis.</li>
+      </ul>
+      <div class="badge-row">
+        <span class="badge">Salesforce</span>
+        <span class="badge">Data Management</span>
+        <span class="badge">Excel</span>
+        <span class="badge">Google Sheets</span>
+      </div>
+      <!-- Foto kegiatan magang -->
+      <div class="entry-images">
+        <div class="entry-img-slot">
+          <img src="foto magang 1.jpeg" alt="">
+          <span>Foto kegiatan 1</span>
+        </div>
+        <div class="entry-img-slot">
+          <img src="foto magang 2.jpeg" alt="">
+          <span>Foto kegiatan 2</span>
+        </div>
+        <div class="entry-img-slot">
+          <img src="foto magang 3.jpeg" alt="">
+          <span>Foto kegiatan 3</span>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- STUDI INDEPENDEN -->
   <section class="block" id="studi-independen">
     <div class="section-head">
       <h2>Studi Independen</h2>
       <div class="count">1 program</div>
     </div>
-
     <div class="entry">
-      <div class="period">Sep 2024 — Jan 2025</div>
-      <div>
-        <div class="role">Machine Learning Path Cohort</div>
-        <div class="org">Bangkit Academy 2024 by Google, GoTo, Tokopedia, Traveloka</div>
-        <ul>
-          <li>Mengikuti kelas ILT wajib terkait machine learning dan sesi mentoring mingguan.</li>
-          <li>Memperdalam pengetahuan machine learning melalui Coursera dan Dicoding.</li>
-          <li>Terpilih sebagai 1 dari 5 siswa dengan interaksi tertinggi pada Weekly Consultation.</li>
-          <li>Terpilih sebagai 1 dari 1.000 Most Active Students dalam sesi ILT (Tech and Softskills).</li>
-        </ul>
+      <div class="entry-header">
+        <div class="entry-photo">
+          <div class="ph-icon">🎓</div>
+          <img src="logo bangkit.png" alt="Bangkit Logo">
+        </div>
+        <div class="entry-meta">
+          <div class="period">Sep 2024 — Jan 2025</div>
+          <div class="role">Machine Learning Path Cohort</div>
+          <div class="org">Bangkit Academy 2024 by Google, GoTo, Tokopedia, Traveloka</div>
+        </div>
+      </div>
+      <ul style="padding-left:18px;font-size:14.5px;margin-top:16px;">
+        <li>Mengikuti kelas ILT wajib terkait machine learning dan sesi mentoring mingguan.</li>
+        <li>Memperdalam pengetahuan machine learning melalui Coursera dan Dicoding.</li>
+        <li>Terpilih sebagai 1 dari 5 siswa dengan interaksi tertinggi pada Weekly Consultation.</li>
+        <li>Terpilih sebagai 1 dari 1.000 Most Active Students dalam sesi ILT (Tech and Softskills).</li>
+      </ul>
+      <div class="badge-row">
+        <span class="badge gold">🏆 Best 50 Capstone Teams</span>
+        <span class="badge gold">🥇 Best Presenting Group</span>
+        <span class="badge gold">⭐ Top 1.000 Most Active Students</span>
+        <span class="badge">Coursera</span>
+        <span class="badge">Dicoding</span>
+      </div>
+      <!-- Foto kegiatan -->
+      <div class="entry-images">
+        <div class="entry-img-slot">
+          <img src="kegiatan bangkit 1.jpeg" alt="">
+          <span>Foto kegiatan 1</span>
+        </div>
+        <div class="entry-img-slot">
+          <img src="kegiatan bangkit 2.jpeg" alt="">  
+          <span>Foto kegiatan 2</span>
+        </div>
+        <div class="entry-img-slot">
+          <img src="kegiatan bangkit 3.png" alt="">
+          <span>Foto kegiatan 3</span>
+        </div>
+        <div class="entry-img-slot">
+          <img src="sertifikat bangkit.jpg" alt="">
+          <span>Sertifikat</span>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- PENDIDIKAN -->
+  <section class="block" id="pendidikan">
+    <div class="section-head">
+      <h2>Pendidikan</h2>
+    </div>
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-photo">
+          <div class="ph-icon">🏛️</div>
+          <img src="Logo UPNVJT.png" alt="UPN Logo">
+        </div>
+        <div class="entry-meta">
+          <div class="period">Agu 2022 — Jul 2026</div>
+          <div class="role">Sarjana Sistem Informasi — IPK 3.88 / 4.00</div>
+          <div class="org">Universitas Pembangunan Nasional "Veteran" Jawa Timur</div>
+        </div>
+      </div>
+      <ul style="padding-left:18px;font-size:14.5px;margin-top:16px;">
+        <li>Mata kuliah relevan: Data Mining, Data Analysis, Integrated Programming, Machine Learning and Deep Learning, Enterprise Systems, Decision Support Systems.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- KEAHLIAN -->
   <section class="block" id="skills">
     <div class="section-head">
       <h2>Keahlian</h2>
     </div>
-    <div class="skills-row">
-      <span class="skill-pill">Python</span>
-      <span class="skill-pill">PHP</span>
-      <span class="skill-pill">SQL</span>
-      <span class="skill-pill">HTML & CSS</span>
-      <span class="skill-pill">Machine Learning</span>
-      <span class="skill-pill">Data Analysis</span>
-      <span class="skill-pill">Data Cleansing</span>
-      <span class="skill-pill">PhpMyAdmin</span>
-      <span class="skill-pill">Microsoft Excel</span>
-      <span class="skill-pill">SPSS</span>
-      <span class="skill-pill">Leadership</span>
-      <span class="skill-pill">Public Speaking</span>
+    <div class="skills-grid">
+      <div class="skill-card"><div class="skill-dot"></div>Python</div>
+      <div class="skill-card"><div class="skill-dot"></div>PHP</div>
+      <div class="skill-card"><div class="skill-dot"></div>SQL</div>
+      <div class="skill-card"><div class="skill-dot"></div>HTML & CSS</div>
+      <div class="skill-card"><div class="skill-dot"></div>JavaScript</div>
+      <div class="skill-card"><div class="skill-dot"></div>Machine Learning</div>
+      <div class="skill-card"><div class="skill-dot"></div>Data Analysis</div>
+      <div class="skill-card"><div class="skill-dot"></div>Data Cleansing</div>
+      <div class="skill-card"><div class="skill-dot"></div>Microsoft Excel</div>
+      <div class="skill-card"><div class="skill-dot"></div>SPSS</div>
+      <div class="skill-card"><div class="skill-dot"></div>Figma</div>
+      <div class="skill-card"><div class="skill-dot"></div>Jupyter Notebook</div>
+      <div class="skill-card"><div class="skill-dot"></div>Google Colab</div>
+      <div class="skill-card"><div class="skill-dot"></div>Leadership</div>
+      <div class="skill-card"><div class="skill-dot"></div>Public Speaking</div>
+      <div class="skill-card"><div class="skill-dot"></div>Salesforce CRM</div>
+    </div>
+    <div class="certif-row">
+      <div class="certif"><span class="icon">🏅</span>Machine Learning Specialization</div>
+      <div class="certif"><span class="icon">🏅</span>DeepLearning.AI TensorFlow Developer Specialization</div>
     </div>
   </section>
 
+  <!-- KONTAK -->
   <footer id="kontak">
     <h2>Mari terhubung</h2>
-    <p>Terbuka untuk peluang kerja, magang, maupun kolaborasi projek di bidang data mapun IT. Jangan ragu untuk menghubungi saya.</p>
+    <p>Terbuka untuk peluang kerja, magang, maupun kolaborasi projek di bidang data maupun IT. Jangan ragu untuk menghubungi saya.</p>
     <div class="contact-links">
-      <a href="mailto:fakhri.yunansah@gmail.com">Kirim Email</a>
-      <a href="http://www.linkedin.com/in/fakhri-sabran-yunansah-9979a2192">LinkedIn</a>
-      <a href="https://drive.google.com/file/d/1IWAoELM9lXccTf53HUkb8evuzLHq01Dt/view?usp=drive_link">Unduh CV</a>
+      <a class="primary" href="mailto:fakhri.yunansah@gmail.com">✉️ Kirim Email</a>
+      <a href="http://www.linkedin.com/in/fakhri-sabran-yunansah-9979a2192" target="_blank">LinkedIn</a>
+      <a href="https://drive.google.com/file/d/1IWAoELM9lXccTf53HUkb8evuzLHq01Dt/view?usp=drive_link" target="_blank">Unduh CV</a>
     </div>
     <div class="foot-note">© 2026 Fakhri Sabran Yunansah.</div>
   </footer>
 
 </main>
-
 </body>
 </html>
